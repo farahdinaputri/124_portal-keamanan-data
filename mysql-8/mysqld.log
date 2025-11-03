@@ -1,0 +1,109 @@
+2025-11-03T03:23:47.084492Z 0 [Warning] [MY-010097] [Server] Insecure configuration for --secure-file-priv: Current value does not restrict location of generated files. Consider setting it to a valid, non-empty path.
+2025-11-03T03:23:47.084605Z 0 [Warning] [MY-010918] [Server] 'default_authentication_plugin' is deprecated and will be removed in a future release. Please use authentication_policy instead.
+2025-11-03T03:23:47.084667Z 0 [System] [MY-010116] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld (mysqld 8.0.30) starting as process 15756
+2025-11-03T03:23:47.187272Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2025-11-03T03:23:51.083930Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2025-11-03T03:23:52.996441Z 0 [Warning] [MY-013829] [Server] Missing data directory for ICU regular expressions: C:\laragonn\bin\mysql\mysql-8.0.30-winx64\lib\private\.
+2025-11-03T03:23:53.010663Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2025-11-03T03:23:53.011624Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2025-11-03T03:23:53.014441Z 0 [ERROR] [MY-010262] [Server] Can't start server: Bind on TCP/IP port: Only one usage of each socket address (protocol/network address/port) is normally permitted. 
+2025-11-03T03:23:53.017362Z 0 [ERROR] [MY-010257] [Server] Do you already have another mysqld server running on port: 3306 ?
+2025-11-03T03:23:53.018456Z 0 [ERROR] [MY-010119] [Server] Aborting
+2025-11-03T03:23:54.448079Z 0 [System] [MY-010910] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: Shutdown complete (mysqld 8.0.30)  MySQL Community Server - GPL.
+2025-11-03T03:25:41.426080Z 0 [Warning] [MY-010097] [Server] Insecure configuration for --secure-file-priv: Current value does not restrict location of generated files. Consider setting it to a valid, non-empty path.
+2025-11-03T03:25:41.426200Z 0 [Warning] [MY-010918] [Server] 'default_authentication_plugin' is deprecated and will be removed in a future release. Please use authentication_policy instead.
+2025-11-03T03:25:41.426291Z 0 [System] [MY-010116] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld (mysqld 8.0.30) starting as process 9268
+2025-11-03T03:25:41.511165Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2025-11-03T03:25:41.962570Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2025-11-03T03:25:42.715629Z 0 [Warning] [MY-013829] [Server] Missing data directory for ICU regular expressions: C:\laragonn\bin\mysql\mysql-8.0.30-winx64\lib\private\.
+2025-11-03T03:25:42.724502Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2025-11-03T03:25:42.725986Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2025-11-03T03:25:42.729855Z 0 [ERROR] [MY-010262] [Server] Can't start server: Bind on TCP/IP port: Only one usage of each socket address (protocol/network address/port) is normally permitted. 
+2025-11-03T03:25:42.732298Z 0 [ERROR] [MY-010257] [Server] Do you already have another mysqld server running on port: 3306 ?
+2025-11-03T03:25:42.733805Z 0 [ERROR] [MY-010119] [Server] Aborting
+2025-11-03T03:25:43.996357Z 0 [System] [MY-010910] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: Shutdown complete (mysqld 8.0.30)  MySQL Community Server - GPL.
+2025-11-03T03:27:16.462603Z 0 [Warning] [MY-010097] [Server] Insecure configuration for --secure-file-priv: Current value does not restrict location of generated files. Consider setting it to a valid, non-empty path.
+2025-11-03T03:27:16.462698Z 0 [Warning] [MY-010918] [Server] 'default_authentication_plugin' is deprecated and will be removed in a future release. Please use authentication_policy instead.
+2025-11-03T03:27:16.462749Z 0 [System] [MY-010116] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld (mysqld 8.0.30) starting as process 7156
+2025-11-03T03:27:16.537837Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2025-11-03T03:27:16.855583Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2025-11-03T03:27:17.471945Z 0 [Warning] [MY-013829] [Server] Missing data directory for ICU regular expressions: C:\laragonn\bin\mysql\mysql-8.0.30-winx64\lib\private\.
+2025-11-03T03:27:17.480978Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2025-11-03T03:27:17.481929Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2025-11-03T03:27:17.559481Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060
+2025-11-03T03:27:17.559641Z 0 [System] [MY-010931] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: ready for connections. Version: '8.0.30'  socket: ''  port: 3306  MySQL Community Server - GPL.
+2025-11-03T03:28:58.770480Z 8 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.0.30).
+2025-11-03T03:28:58.772046Z 0 [System] [MY-013105] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: Normal shutdown.
+2025-11-03T03:28:59.191820Z 0 [System] [MY-010910] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: Shutdown complete (mysqld 8.0.30)  MySQL Community Server - GPL.
+2025-11-03T03:29:21.261754Z 0 [Warning] [MY-010097] [Server] Insecure configuration for --secure-file-priv: Current value does not restrict location of generated files. Consider setting it to a valid, non-empty path.
+2025-11-03T03:29:21.261912Z 0 [Warning] [MY-010918] [Server] 'default_authentication_plugin' is deprecated and will be removed in a future release. Please use authentication_policy instead.
+2025-11-03T03:29:21.262045Z 0 [System] [MY-010116] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld (mysqld 8.0.30) starting as process 5180
+2025-11-03T03:29:21.324346Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2025-11-03T03:29:21.741899Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2025-11-03T03:29:22.385376Z 0 [Warning] [MY-013829] [Server] Missing data directory for ICU regular expressions: C:\laragonn\bin\mysql\mysql-8.0.30-winx64\lib\private\.
+2025-11-03T03:29:22.392566Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2025-11-03T03:29:22.393473Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2025-11-03T03:29:22.396177Z 0 [ERROR] [MY-010262] [Server] Can't start server: Bind on TCP/IP port: Only one usage of each socket address (protocol/network address/port) is normally permitted. 
+2025-11-03T03:29:22.398037Z 0 [ERROR] [MY-010257] [Server] Do you already have another mysqld server running on port: 3306 ?
+2025-11-03T03:29:22.399156Z 0 [ERROR] [MY-010119] [Server] Aborting
+2025-11-03T03:29:23.703249Z 0 [System] [MY-010910] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: Shutdown complete (mysqld 8.0.30)  MySQL Community Server - GPL.
+2025-11-03T03:55:47.462088Z 0 [Warning] [MY-010097] [Server] Insecure configuration for --secure-file-priv: Current value does not restrict location of generated files. Consider setting it to a valid, non-empty path.
+2025-11-03T03:55:47.462568Z 0 [Warning] [MY-010918] [Server] 'default_authentication_plugin' is deprecated and will be removed in a future release. Please use authentication_policy instead.
+2025-11-03T03:55:47.462645Z 0 [System] [MY-010116] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld (mysqld 8.0.30) starting as process 4532
+2025-11-03T03:55:47.621038Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2025-11-03T03:55:48.166186Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2025-11-03T03:55:49.011119Z 0 [Warning] [MY-013829] [Server] Missing data directory for ICU regular expressions: C:\laragonn\bin\mysql\mysql-8.0.30-winx64\lib\private\.
+2025-11-03T03:55:49.096285Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2025-11-03T03:55:49.097337Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2025-11-03T03:55:49.141967Z 0 [ERROR] [MY-010262] [Server] Can't start server: Bind on TCP/IP port: Only one usage of each socket address (protocol/network address/port) is normally permitted. 
+2025-11-03T03:55:49.143640Z 0 [ERROR] [MY-010257] [Server] Do you already have another mysqld server running on port: 3306 ?
+2025-11-03T03:55:49.144715Z 0 [ERROR] [MY-010119] [Server] Aborting
+2025-11-03T03:55:50.297328Z 0 [System] [MY-010910] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: Shutdown complete (mysqld 8.0.30)  MySQL Community Server - GPL.
+2025-11-03T04:04:04.583450Z 0 [Warning] [MY-010097] [Server] Insecure configuration for --secure-file-priv: Current value does not restrict location of generated files. Consider setting it to a valid, non-empty path.
+2025-11-03T04:04:04.584180Z 0 [Warning] [MY-010918] [Server] 'default_authentication_plugin' is deprecated and will be removed in a future release. Please use authentication_policy instead.
+2025-11-03T04:04:04.584222Z 0 [System] [MY-010116] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld (mysqld 8.0.30) starting as process 18652
+2025-11-03T04:04:04.641266Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2025-11-03T04:04:04.936945Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2025-11-03T04:04:05.298031Z 0 [Warning] [MY-013829] [Server] Missing data directory for ICU regular expressions: C:\laragonn\bin\mysql\mysql-8.0.30-winx64\lib\private\.
+2025-11-03T04:04:05.308479Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2025-11-03T04:04:05.309151Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2025-11-03T04:04:05.311325Z 0 [ERROR] [MY-010262] [Server] Can't start server: Bind on TCP/IP port: Only one usage of each socket address (protocol/network address/port) is normally permitted. 
+2025-11-03T04:04:05.312075Z 0 [ERROR] [MY-010257] [Server] Do you already have another mysqld server running on port: 3306 ?
+2025-11-03T04:04:05.312580Z 0 [ERROR] [MY-010119] [Server] Aborting
+2025-11-03T04:04:06.666826Z 0 [System] [MY-010910] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: Shutdown complete (mysqld 8.0.30)  MySQL Community Server - GPL.
+2025-11-03T05:02:00.564347Z 0 [Warning] [MY-010097] [Server] Insecure configuration for --secure-file-priv: Current value does not restrict location of generated files. Consider setting it to a valid, non-empty path.
+2025-11-03T05:02:00.564966Z 0 [Warning] [MY-010918] [Server] 'default_authentication_plugin' is deprecated and will be removed in a future release. Please use authentication_policy instead.
+2025-11-03T05:02:00.565004Z 0 [System] [MY-010116] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld (mysqld 8.0.30) starting as process 19880
+2025-11-03T05:02:00.690593Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2025-11-03T05:02:01.030333Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2025-11-03T05:02:01.462399Z 0 [Warning] [MY-013829] [Server] Missing data directory for ICU regular expressions: C:\laragonn\bin\mysql\mysql-8.0.30-winx64\lib\private\.
+2025-11-03T05:02:01.474346Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2025-11-03T05:02:01.474761Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2025-11-03T05:02:01.478393Z 0 [ERROR] [MY-010262] [Server] Can't start server: Bind on TCP/IP port: Only one usage of each socket address (protocol/network address/port) is normally permitted. 
+2025-11-03T05:02:01.479142Z 0 [ERROR] [MY-010257] [Server] Do you already have another mysqld server running on port: 3306 ?
+2025-11-03T05:02:01.479632Z 0 [ERROR] [MY-010119] [Server] Aborting
+2025-11-03T05:02:02.738167Z 0 [System] [MY-010910] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: Shutdown complete (mysqld 8.0.30)  MySQL Community Server - GPL.
+2025-11-03T06:54:30.319318Z 0 [Warning] [MY-010097] [Server] Insecure configuration for --secure-file-priv: Current value does not restrict location of generated files. Consider setting it to a valid, non-empty path.
+2025-11-03T06:54:30.321075Z 0 [Warning] [MY-010918] [Server] 'default_authentication_plugin' is deprecated and will be removed in a future release. Please use authentication_policy instead.
+2025-11-03T06:54:30.321180Z 0 [System] [MY-010116] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld (mysqld 8.0.30) starting as process 21340
+2025-11-03T06:54:30.457075Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2025-11-03T06:54:32.719447Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2025-11-03T06:54:35.576400Z 0 [Warning] [MY-013829] [Server] Missing data directory for ICU regular expressions: C:\laragonn\bin\mysql\mysql-8.0.30-winx64\lib\private\.
+2025-11-03T06:54:35.611976Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2025-11-03T06:54:35.613301Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2025-11-03T06:54:35.618119Z 0 [ERROR] [MY-010262] [Server] Can't start server: Bind on TCP/IP port: Only one usage of each socket address (protocol/network address/port) is normally permitted. 
+2025-11-03T06:54:35.620001Z 0 [ERROR] [MY-010257] [Server] Do you already have another mysqld server running on port: 3306 ?
+2025-11-03T06:54:35.621094Z 0 [ERROR] [MY-010119] [Server] Aborting
+2025-11-03T06:54:36.951179Z 0 [System] [MY-010910] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: Shutdown complete (mysqld 8.0.30)  MySQL Community Server - GPL.
+2025-11-03T06:54:50.141156Z 0 [Warning] [MY-010097] [Server] Insecure configuration for --secure-file-priv: Current value does not restrict location of generated files. Consider setting it to a valid, non-empty path.
+2025-11-03T06:54:50.141252Z 0 [Warning] [MY-010918] [Server] 'default_authentication_plugin' is deprecated and will be removed in a future release. Please use authentication_policy instead.
+2025-11-03T06:54:50.141308Z 0 [System] [MY-010116] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld (mysqld 8.0.30) starting as process 14704
+2025-11-03T06:54:50.219880Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2025-11-03T06:54:52.485662Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2025-11-03T06:54:55.062748Z 0 [Warning] [MY-013829] [Server] Missing data directory for ICU regular expressions: C:\laragonn\bin\mysql\mysql-8.0.30-winx64\lib\private\.
+2025-11-03T06:54:55.072016Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2025-11-03T06:54:55.073003Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2025-11-03T06:54:55.076682Z 0 [ERROR] [MY-010262] [Server] Can't start server: Bind on TCP/IP port: Only one usage of each socket address (protocol/network address/port) is normally permitted. 
+2025-11-03T06:54:55.078881Z 0 [ERROR] [MY-010257] [Server] Do you already have another mysqld server running on port: 3306 ?
+2025-11-03T06:54:55.079984Z 0 [ERROR] [MY-010119] [Server] Aborting
+2025-11-03T06:54:56.427088Z 0 [System] [MY-010910] [Server] C:\laragonn\bin\mysql\mysql-8.0.30-winx64\bin\mysqld: Shutdown complete (mysqld 8.0.30)  MySQL Community Server - GPL.
