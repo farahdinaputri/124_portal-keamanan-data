@@ -1,156 +1,270 @@
 <?php
-// index.php (root) - Menu utama: klik salah satu tile akan membuka modul yang sesuai
-?><!doctype html>
+// index.php — versi clean aesthetic terang ✨ (tone biru-ungu modern)
+$allowed_pages = [
+  'home'     => 'pages/home.php',
+  'sql'      => 'sqlinjection/index.php',
+  'sql_vul'  => 'sqlinjection/login_vul.php',
+  'sql_safe' => 'sqlinjection/login_safe.php',
+  'upload'   => 'upload-vul/index.php',
+  'xss'      => 'xss/index.php',
+  'access'   => 'broken-access-control/index.php'
+];
+
+$default = 'home';
+$request = $_GET['page'] ?? $default;
+$initial = array_key_exists($request, $allowed_pages) ? $allowed_pages[$request] : $allowed_pages[$default];
+
+function is_active($key) {
+    global $request;
+    return $request === $key ? 'active' : '';
+}
+?>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Portal Keamanan Data — Menu Utama</title>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Portal Keamanan Data — Viewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --left-bg:#f8fafc;
+    --accent:#3b82f6;         /* biru utama */
+    --accent-hover:#2563eb;   /* biru lebih tua saat hover */
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --text:#1f2937;
+    --bg-main:#f7f8fb;
+    --grad:#6366f1;           /* ungu-biru gradasi */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    display:flex;
+    height:100vh;
+    background:var(--bg-main);
+    color:var(--text);
+  }
 
-  <style>
-    :root{
-      --bg:#030507;
-      --neon:#00ff7f;
-      --muted:#7fbfa0;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      min-height:100vh;
-      font-family:'Roboto Mono', monospace;
-      background:linear-gradient(180deg,#000814 0%, #020404 40%);
-      color:#cfeee0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:30px;
-    }
+  /* Sidebar */
+  nav.sidebar{
+    width:260px;
+    background:var(--left-bg);
+    color:#222;
+    padding:20px;
+    overflow:auto;
+    box-shadow:2px 0 12px rgba(0,0,0,0.06);
+  }
 
-    .wrap{
-      width:100%;
-      max-width:1100px;
-    }
+  nav.sidebar .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+  }
 
-    header{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      margin-bottom:22px;
-    }
-    .brand h1{margin:0;font-size:18px}
-    .brand p{margin:0;color:var(--muted);font-size:13px}
+  nav.sidebar .logo{
+    width:48px;height:48px;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--grad));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:#fff;font-size:18px;
+  }
 
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:20px;
-    }
+  nav.sidebar h2{
+    margin:0;
+    font-size:20px;
+    font-weight:700;
+  }
 
-    .tile{
-      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      border-radius:14px;
-      padding:28px;
-      border:1px solid rgba(0,255,127,0.06);
-      box-shadow:0 10px 30px rgba(0,0,0,0.6);
-      cursor:pointer;
-      transition:transform .28s ease, box-shadow .28s ease;
-      min-height:160px;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      text-decoration:none;
-      color:inherit;
-    }
-    .tile:hover{transform:translateY(-12px); box-shadow:0 26px 50px rgba(0,255,127,0.08)}
+  nav.sidebar p{
+    margin:6px 0 0;
+    color:var(--muted);
+    font-size:13px;
+  }
 
-    .icon{
-      width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-      color:var(--neon);font-size:30px;border:1px solid rgba(0,255,127,0.08);background:rgba(0,255,127,0.02);
-    }
-    h3{margin:12px 0 6px}
-    p{margin:0;color:#9ccfb6;font-size:13px}
+  .menu{
+    margin-top:15px;
+  }
 
-    .meta{display:flex;align-items:center;gap:8px;margin-top:14px}
-    .cta{margin-left:auto;padding:8px 12px;border-radius:8px;border:1px solid rgba(0,255,127,0.06);color:var(--neon);font-weight:700}
+  .menu .section-title{
+    margin:14px 0 6px;
+    color:#9ca3af;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
 
-    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
-    @media (max-width:760px){
-      .grid{grid-template-columns:1fr}
-      body{padding:18px}
-    }
-  </style>
+  .menu a{
+    display:block;
+    padding:10px 12px;
+    border-radius:8px;
+    color:var(--text);
+    text-decoration:none;
+    font-weight:500;
+    margin-bottom:6px;
+    transition:all .2s;
+  }
+
+  .menu a:hover{
+    background:#e8f0fe;
+    color:var(--accent-hover);
+  }
+
+  .menu a.active{
+    background:linear-gradient(90deg,var(--accent),var(--grad));
+    color:#fff;
+  }
+
+  /* quick small buttons for vuln/safe */
+  .quick {
+    display:flex;
+    gap:8px;
+    margin:8px 0 12px;
+  }
+  .quick a {
+    display:inline-block;
+    padding:6px 8px;
+    border-radius:6px;
+    font-size:13px;
+    text-decoration:none;
+    border:1px solid rgba(0,0,0,0.04);
+    transition:0.2s;
+  }
+  .quick a.vuln { background:#fdf2f8; color:#be185d; }
+  .quick a.safe { background:#eef2ff; color:#4338ca; }
+
+  .quick a:hover { opacity:0.85; }
+
+  .small{
+    font-size:12px;
+    color:#9ca3af;
+    margin-top:16px;
+    line-height:1.4;
+  }
+
+  /* Main area */
+  .main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .toolbar{
+    padding:18px 22px;
+    border-bottom:1px solid var(--border);
+    background:#fff;
+    font-weight:600;
+    box-shadow:0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .viewer{
+    flex:1;
+    overflow:hidden;
+    padding:16px;
+    background:var(--bg-main);
+  }
+
+  iframe#viewerFrame{
+    width:100%;
+    height:100%;
+    border:0;
+    border-radius:14px;
+    background:#fff;
+    box-shadow:0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  @media(max-width:860px){
+    nav.sidebar{display:none}
+    body{flex-direction:column;height:auto}
+  }
+</style>
 </head>
+
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div>
-          <h1>Portal Keamanan Data</h1>
-          <p>Mode: Hacker • Praktikum — Kelompok 7</p>
-        </div>
+  <nav class="sidebar" aria-label="Main menu">
+    <div class="brand">
+      <div class="logo">PD</div>
+      <div>
+        <h2>Portal Keamanan Data</h2>
+        <p>Lab lokal — latihan web security</p>
       </div>
-      <div style="color:#9fffcf">© 2025 • Kelompok 7</div>
-    </header>
+    </div>
 
-    <main class="grid">
-      <!-- Important: hrefs are relative to the project root -->
-      <a class="tile" href="sqlinjection/" title="SQL Injection">
-        <div>
-          <div class="icon"><i class="uil uil-database"></i></div>
-          <h3>SQL Injection</h3>
-          <p>Masuk ke praktikum SQL Injection — simulasi dan mitigasi.</p>
-        </div>
-        <div class="meta">
-          <div style="color:var(--muted)">Database</div>
-          <div class="cta">Masuk</div>
-        </div>
-      </a>
+    <div class="menu">
+      <a class="<?= is_active('home') ?>" href="?page=home" data-page="home">Home</a>
 
-      <a class="tile" href="upload-vul/" title="Upload Vulnerability">
-        <div>
-          <div class="icon"><i class="uil uil-file-upload"></i></div>
-          <h3>Upload Vulnerability</h3>
-          <p>Eksperimen celah upload file dan penerapan filter keamanan.</p>
-        </div>
-        <div class="meta">
-          <div style="color:var(--muted)">File</div>
-          <div class="cta">Masuk</div>
-        </div>
-      </a>
+      <div class="section-title">Labs</div>
 
-      <a class="tile" href="xss/" title="XSS">
-        <div>
-          <div class="icon"><i class="uil uil-shield-check"></i></div>
-          <h3>XSS (Cross Site Scripting)</h3>
-          <p>Simulasi XSS & metode pencegahannya (escaping, CSP, sanitasi).</p>
-        </div>
-        <div class="meta">
-          <div style="color:var(--muted)">Web</div>
-          <div class="cta">Masuk</div>
-        </div>
-      </a>
+      <a class="<?= is_active('sql') ?>" href="?page=sql" data-page="sql">SQL Injection</a>
+      <div class="quick">
+        <a class="vuln" href="?page=sql_vul" data-page="sql_vul">Vuln</a>
+        <a class="safe" href="?page=sql_safe" data-page="sql_safe">Safe</a>
+      </div>
 
-      <a class="tile" href="broken-access-control/" title="Broken Access Control">
-        <div>
-          <div class="icon"><i class="uil uil-lock-slash"></i></div>
-          <h3>Broken Access Control</h3>
-          <p>Pelajari kontrol akses yang salah konfigurasi & solusinya.</p>
-        </div>
-        <div class="meta">
-          <div style="color:var(--muted)">Akses</div>
-          <div class="cta">Masuk</div>
-        </div>
-      </a>
-    </main>
+      <a class="<?= is_active('upload') ?>" href="?page=upload" data-page="upload">File Upload</a>
+      <a class="<?= is_active('xss') ?>" href="?page=xss" data-page="xss">XSS</a>
+      <a class="<?= is_active('access') ?>" href="?page=access" data-page="access">Broken Access Control</a>
 
-    <footer>
-      Anggota Kelompok 7: Iqbal Maulana Dhiti C2C023117 - M azrial aqli s.p C2C023130 - Farahdina Nayla Putri C2C023124
+      <div class="small">
+        ⚠️ Hanya jalankan di lingkungan lokal.  
+        Kode ini dibuat untuk latihan keamanan web.
+      </div>
+    </div>
+  </nav>
 
+  <div class="main">
+    <div class="toolbar">
+      <strong id="pageTitle">Portal — Home</strong>
+    </div>
 
-    </footer>
+    <div class="viewer">
+      <iframe id="viewerFrame" src="<?= htmlspecialchars($initial) ?>" title="Module viewer"></iframe>
+    </div>
   </div>
+
+<script>
+(function(){
+  const allowed = {
+    'home'    : '<?= addslashes($allowed_pages['home'] ?? '') ?>',
+    'sql'     : '<?= addslashes($allowed_pages['sql'] ?? '') ?>',
+    'sql_vul' : '<?= addslashes($allowed_pages['sql_vul'] ?? '') ?>',
+    'sql_safe': '<?= addslashes($allowed_pages['sql_safe'] ?? '') ?>',
+    'upload'  : '<?= addslashes($allowed_pages['upload'] ?? '') ?>',
+    'xss'     : '<?= addslashes($allowed_pages['xss'] ?? '') ?>',
+    'access'  : '<?= addslashes($allowed_pages['access'] ?? '') ?>'
+  };
+
+  const frame = document.getElementById('viewerFrame');
+  const title = document.getElementById('pageTitle');
+
+  function loadPage(key, push=true) {
+    if (!allowed[key]) return;
+    frame.src = allowed[key];
+    title.textContent = 'Portal — ' + key.replace(/_/g,' ');
+    document.querySelectorAll('.menu a').forEach(a => a.classList.remove('active'));
+    const sidebarLink = document.querySelector('.menu a[data-page="'+key+'"]');
+    if (sidebarLink) sidebarLink.classList.add('active');
+    if (push) history.pushState({page:key}, '', '?page='+encodeURIComponent(key));
+  }
+
+  document.querySelectorAll('[data-page]').forEach(el=>{
+    el.addEventListener('click', function(ev){
+      ev.preventDefault();
+      const key = this.getAttribute('data-page');
+      loadPage(key, true);
+    });
+  });
+
+  window.addEventListener('popstate', function(ev){
+    const state = ev.state && ev.state.page ? ev.state.page : 'home';
+    loadPage(state, false);
+  });
+
+  const initialKey = '<?= addslashes($request) ?>' || 'home';
+  history.replaceState({page: initialKey}, '', '?page=' + encodeURIComponent(initialKey));
+})();
+</script>
 </body>
 </html>
