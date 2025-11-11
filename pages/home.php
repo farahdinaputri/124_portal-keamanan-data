@@ -1,6 +1,5 @@
 <?php
-// pages/home.php
-// Light / aesthetic theme untuk halaman Home (partial untuk iframe)
+// pages/home.php — versi estetik & interaktif dengan dua mode: Vuln & Safe 💻⚡
 ?>
 <!doctype html>
 <html lang="id">
@@ -8,168 +7,233 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Home — Portal Keamanan Data</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #f7fafc;         /* very light background */
-    --panel: #ffffff;      /* card background */
-    --muted: #6b7280;      /* muted text */
-    --text: #0f1724;       /* primary text */
-    --accent-1: #56ccf2;   /* cyan */
-    --accent-2: #845ef7;   /* violet */
-    --cta: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-    --soft-border: #e6edf3;
-    --shadow: 0 12px 30px rgba(16,24,40,0.06);
-    --radius: 14px;
+    --bg:#f3f4ff;
+    --card:#ffffffdd;
+    --text:#1e1b4b;
+    --muted:#6b7280;
+    --primary:#6366f1;
+    --accent:#a855f7;
+    --shadow:0 10px 30px rgba(99,102,241,0.15);
+    --radius:16px;
   }
-
-  *{box-sizing:border-box}
-  html,body{height:100%;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
   body{
-    font-family:'Inter', 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
-    background: linear-gradient(180deg, var(--bg), #ffffff);
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#e0e7ff,#f3e8ff);
     color:var(--text);
-    padding:28px;
+    min-height:100vh;
+    padding:36px 20px;
   }
 
-  .wrap{
+  .container{
     max-width:1100px;
     margin:0 auto;
   }
 
   .hero{
-    background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.97));
-    border:1px solid var(--soft-border);
-    border-radius:var(--radius);
-    padding:36px;
-    box-shadow:var(--shadow);
     text-align:center;
+    margin-bottom:40px;
   }
 
-  .title{
+  .hero h1{
     font-size:34px;
-    margin:0 0 10px;
     font-weight:700;
-    background: var(--cta);
+    background:linear-gradient(90deg,var(--primary),var(--accent));
     -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    line-height:1.05;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:10px;
   }
 
-  .lead{
-    margin:8px 0 22px;
+  .hero p{
     color:var(--muted);
-    font-size:16px;
-    max-width:900px;
-    margin-left:auto;
-    margin-right:auto;
+    max-width:700px;
+    margin:0 auto;
+    font-size:15px;
+    line-height:1.6;
   }
 
-  .cta-row{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  .btn{
-    display:inline-block;
-    padding:12px 18px;
-    border-radius:12px;
-    color:#fff;
-    text-decoration:none;
-    font-weight:600;
-    background:var(--cta);
-    box-shadow:0 8px 22px rgba(132,94,247,0.12);
-    transition:transform .12s ease, box-shadow .12s;
-  }
-  .btn:hover{transform:translateY(-4px);box-shadow:0 18px 30px rgba(85,92,223,0.12)}
-
+  /* Grid for cards */
   .grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:20px;
-    margin-top:28px;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:26px;
   }
 
   .card{
-    background:var(--panel);
-    border-radius:12px;
-    padding:22px;
-    border:1px solid var(--soft-border);
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:24px;
     box-shadow:var(--shadow);
+    backdrop-filter:blur(10px);
+    transition:transform .2s ease, box-shadow .2s;
   }
 
-  .card h3{margin:0 0 10px;font-size:18px}
-  .card p{margin:0;color:var(--muted);line-height:1.6}
-
-  .btn.ghost{
-    background:#fff;
-    color:var(--text);
-    border:1px solid var(--soft-border);
-    box-shadow:0 8px 18px rgba(16,24,40,0.03);
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 32px rgba(99,102,241,0.25);
   }
 
-  .footer-note{
-    margin-top:28px;
+  .card h2{
+    font-size:20px;
+    margin-bottom:10px;
+  }
+
+  .card p{
+    font-size:14px;
     color:var(--muted);
-    font-size:13px;
-    text-align:center;
+    line-height:1.6;
+    margin-bottom:14px;
   }
 
-  /* small screens */
-  @media (max-width:720px){
-    .hero{padding:20px}
-    .title{font-size:26px}
-    .wrap{padding:0 8px}
+  .btn{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:10px;
+    font-weight:600;
+    text-decoration:none;
+    color:#fff;
+    background:linear-gradient(90deg,var(--primary),var(--accent));
+    box-shadow:0 4px 16px rgba(99,102,241,0.3);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+
+  .btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(99,102,241,0.4);
+  }
+
+  /* Special style for Vuln / Safe */
+  .vuln{
+    background:linear-gradient(145deg,#fee2e2,#fecaca);
+    color:#991b1b;
+  }
+  .safe{
+    background:linear-gradient(145deg,#dbeafe,#e0e7ff);
+    color:#1e3a8a;
+  }
+
+  .mode-section{
+    margin-top:50px;
+  }
+
+  .mode-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:600;
+    background:linear-gradient(90deg,var(--primary),var(--accent));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:20px;
+  }
+
+  .mode-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:24px;
+  }
+
+  .mode-card{
+    border-radius:var(--radius);
+    padding:24px;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .mode-card h3{
+    font-size:22px;
+    margin-bottom:10px;
+  }
+
+  .mode-card p{
+    font-size:14px;
+    opacity:0.9;
+    margin-bottom:16px;
+  }
+
+  .mode-card.vuln{
+    background:linear-gradient(135deg,#ef4444,#f87171);
+  }
+
+  .mode-card.safe{
+    background:linear-gradient(135deg,#3b82f6,#6366f1);
+  }
+
+  .mode-card .btn{
+    background:#fff;
+    color:#1e1b4b;
+  }
+
+  .footer{
+    margin-top:50px;
+    text-align:center;
+    font-size:13px;
+    color:#6b7280;
+  }
+
+  @media(max-width:700px){
+    .hero h1{font-size:26px}
   }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero" aria-labelledby="home-title">
-      <h1 id="home-title" class="title">Selamat datang — Portal Keamanan Data</h1>
-      <p class="lead">Lab lokal untuk belajar celah web (SQLi, Upload, XSS, Broken Access Control). Gunakan tombol di bawah untuk langsung membuka modul di sebelah kanan tanpa membuka tab baru.</p>
+  <div class="container">
+    <section class="hero">
+      <h1>Selamat Datang di Portal Keamanan Data 🔐</h1>
+      <p>Latihan pengenalan celah keamanan web — pelajari cara kerja serangan umum seperti SQL Injection, XSS, Upload Vulnerability, dan Broken Access Control dalam versi aman & berisiko.</p>
+    </section>
 
-      <div class="cta-row" role="group" aria-label="Quick modules">
-        <a href="#" class="btn" onclick="goto('sql');return false">Buka SQL Injection</a>
-        <a href="#" class="btn" onclick="goto('upload');return false">Buka File Upload</a>
-        <a href="#" class="btn" onclick="goto('xss');return false">Buka XSS</a>
-        <a href="#" class="btn" onclick="goto('access');return false">Buka Broken Access Control</a>
+    <div class="grid">
+      <div class="card">
+        <h2>🎯 Tujuan Portal</h2>
+        <p>Portal ini dirancang sebagai media latihan dan simulasi celah keamanan web di lingkungan lokal. Kamu bisa memahami perbedaan antara kode yang rentan (vulnerable) dan yang sudah diperbaiki (safe).</p>
+        <a href="#" class="btn" onclick="goto('sql');return false">Mulai Latihan</a>
+      </div>
+
+      <div class="card">
+        <h2>⚖️ Etika & Catatan</h2>
+        <p>Gunakan hanya di lingkungan lokal. Dilarang menyebarkan atau menjalankan di server publik. Proyek ini ditujukan untuk edukasi keamanan siber.</p>
+        <a href="#" class="btn" onclick="alert('Pastikan database & konfigurasi sudah siap.');return false">Cek Koneksi</a>
+      </div>
+    </div>
+
+    <section class="mode-section">
+      <h2 class="mode-title">Mode Pembelajaran</h2>
+      <div class="mode-grid">
+        <div class="mode-card vuln">
+          <h3>🔥 Vulnerable Mode</h3>
+          <p>Mode ini menampilkan versi aplikasi yang belum aman — digunakan untuk eksplorasi dan simulasi serangan nyata seperti SQL Injection, XSS, dan Upload Exploit.</p>
+          <a href="#" class="btn" onclick="goto('sql_vul');return false">Lihat Contoh Rentan</a>
+        </div>
+
+        <div class="mode-card safe">
+          <h3>🛡️ Safe Mode</h3>
+          <p>Mode aman berisi versi aplikasi yang sudah diperbaiki. Kamu akan belajar bagaimana cara mencegah dan memitigasi serangan dengan penerapan kode yang benar.</p>
+          <a href="#" class="btn" onclick="goto('sql_safe');return false">Lihat Versi Aman</a>
+        </div>
       </div>
     </section>
 
-    <div class="grid" role="list" aria-label="Info cards">
-      <article class="card" role="listitem" aria-labelledby="t-1">
-        <h3 id="t-1">Tujuan</h3>
-        <p>Portal ini dibuat untuk latihan pengenalan celah keamanan web di lingkungan terkendali. Setiap modul memiliki versi vulnerable (untuk eksplorasi) dan safe (untuk belajar mitigasi).</p>
-        <div style="margin-top:14px">
-          <a href="#" class="btn ghost" onclick="goto('sql');return false">Mulai latihan</a>
-        </div>
-      </article>
-
-      <article class="card" role="listitem" aria-labelledby="t-2">
-        <h3 id="t-2">Etika & Catatan</h3>
-        <p>Gunakan hanya di lokal / lab. Jangan menjalankan atau mengunggah ke server publik. Latihan ini untuk tujuan edukasi dan etika profesional.</p>
-        <div style="margin-top:14px">
-          <a class="btn ghost" href="#" onclick="alert('Pastikan database sudah disiapkan dan file konfigurasi benar.');return false">Cek environment</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="footer-note">Versi lab lokal • © 2025 • Jangan dipublikasikan</div>
+    <div class="footer">© 2025 — Portal Keamanan Data | Mode: Vuln & Safe</div>
   </div>
 
 <script>
-  // Fungsi untuk mengubah halaman utama (parent) tanpa membuka tab baru.
-  // Akan mengarahkan parent (index.php) untuk memuat page yang diizinkan.
-  function goto(page) {
-    try {
-      if (window.parent && window.parent.location) {
-        const base = window.parent.location.pathname;
-        window.parent.location.href = base + '?page=' + encodeURIComponent(page);
-      } else {
-        window.location.href = '?page=' + encodeURIComponent(page);
-      }
-    } catch (e) {
-      window.location.href = '?page=' + encodeURIComponent(page);
+function goto(page){
+  try{
+    if(window.parent && window.parent.location){
+      const base = window.parent.location.pathname;
+      window.parent.location.href = base + '?page=' + encodeURIComponent(page);
+    }else{
+      window.location.href='?page='+encodeURIComponent(page);
     }
+  }catch(e){
+    window.location.href='?page='+encodeURIComponent(page);
   }
+}
 </script>
 </body>
 </html>

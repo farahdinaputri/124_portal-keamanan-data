@@ -1,5 +1,4 @@
 <?php
-// index.php — versi clean aesthetic terang ✨ (tone biru-ungu modern)
 $allowed_pages = [
   'home'     => 'pages/home.php',
   'sql'      => 'sqlinjection/index.php',
@@ -25,122 +24,118 @@ function is_active($key) {
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Portal Keamanan Data — Viewer</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --left-bg:#f8fafc;
-    --accent:#3b82f6;         /* biru utama */
-    --accent-hover:#2563eb;   /* biru lebih tua saat hover */
-    --muted:#6b7280;
-    --border:#e5e7eb;
+    --primary:#6366f1;
+    --secondary:#3b82f6;
+    --accent:#a855f7;
+    --bg:#eef2ff;
+    --glass:rgba(255,255,255,0.35);
     --text:#1f2937;
-    --bg-main:#f7f8fb;
-    --grad:#6366f1;           /* ungu-biru gradasi */
+    --border:rgba(255,255,255,0.2);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    font-family:'Inter',system-ui,sans-serif;
+    font-family:'Poppins',sans-serif;
     display:flex;
     height:100vh;
-    background:var(--bg-main);
+    background:linear-gradient(135deg,#a5b4fc,#c084fc);
     color:var(--text);
+    overflow:hidden;
   }
 
   /* Sidebar */
   nav.sidebar{
-    width:260px;
-    background:var(--left-bg);
+    width:270px;
+    backdrop-filter:blur(18px);
+    background:var(--glass);
+    border-right:1px solid var(--border);
     color:#222;
-    padding:20px;
-    overflow:auto;
-    box-shadow:2px 0 12px rgba(0,0,0,0.06);
+    padding:24px 20px;
+    box-shadow:4px 0 24px rgba(0,0,0,0.08);
+    border-radius:0 24px 24px 0;
   }
 
   nav.sidebar .brand{
     display:flex;
     align-items:center;
     gap:12px;
-    margin-bottom:18px;
+    margin-bottom:20px;
   }
 
-  nav.sidebar .logo{
-    width:48px;height:48px;
-    border-radius:10px;
-    background:linear-gradient(135deg,var(--accent),var(--grad));
-    display:flex;align-items:center;justify-content:center;
-    font-weight:700;color:#fff;font-size:18px;
-  }
-
-  nav.sidebar h2{
-    margin:0;
-    font-size:20px;
+  .logo{
+    width:50px;height:50px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    display:flex;
+    align-items:center;
+    justify-content:center;
     font-weight:700;
+    color:#fff;
+    font-size:20px;
+    box-shadow:0 0 12px rgba(99,102,241,0.5);
   }
 
-  nav.sidebar p{
-    margin:6px 0 0;
-    color:var(--muted);
-    font-size:13px;
-  }
+  h2{font-size:19px;margin:0;font-weight:700}
+  p{margin:2px 0 0;font-size:12px;color:#6b7280}
 
   .menu{
-    margin-top:15px;
+    margin-top:24px;
   }
 
-  .menu .section-title{
-    margin:14px 0 6px;
-    color:#9ca3af;
+  .menu a{
+    display:block;
+    padding:10px 14px;
+    border-radius:12px;
+    color:var(--text);
+    text-decoration:none;
+    font-weight:500;
+    margin-bottom:8px;
+    transition:0.25s;
+  }
+
+  .menu a:hover{
+    background:rgba(99,102,241,0.1);
+    transform:translateX(4px);
+  }
+
+  .menu a.active{
+    background:linear-gradient(90deg,var(--primary),var(--accent));
+    color:#fff;
+    box-shadow:0 4px 12px rgba(99,102,241,0.4);
+  }
+
+  .section-title{
+    margin:18px 0 6px;
+    color:#94a3b8;
     font-size:12px;
     text-transform:uppercase;
     letter-spacing:0.5px;
   }
 
-  .menu a{
-    display:block;
-    padding:10px 12px;
-    border-radius:8px;
-    color:var(--text);
-    text-decoration:none;
-    font-weight:500;
-    margin-bottom:6px;
-    transition:all .2s;
-  }
-
-  .menu a:hover{
-    background:#e8f0fe;
-    color:var(--accent-hover);
-  }
-
-  .menu a.active{
-    background:linear-gradient(90deg,var(--accent),var(--grad));
-    color:#fff;
-  }
-
-  /* quick small buttons for vuln/safe */
   .quick {
     display:flex;
     gap:8px;
-    margin:8px 0 12px;
+    margin:6px 0 12px;
   }
+
   .quick a {
-    display:inline-block;
     padding:6px 8px;
-    border-radius:6px;
-    font-size:13px;
+    border-radius:8px;
+    font-size:12px;
     text-decoration:none;
-    border:1px solid rgba(0,0,0,0.04);
     transition:0.2s;
   }
-  .quick a.vuln { background:#fdf2f8; color:#be185d; }
-  .quick a.safe { background:#eef2ff; color:#4338ca; }
-
-  .quick a:hover { opacity:0.85; }
+  .quick a.vuln { background:#fee2e2; color:#b91c1c; }
+  .quick a.safe { background:#dbeafe; color:#1d4ed8; }
+  .quick a:hover { opacity:0.8; }
 
   .small{
-    font-size:12px;
+    font-size:11px;
     color:#9ca3af;
-    margin-top:16px;
+    margin-top:20px;
     line-height:1.4;
   }
 
@@ -149,67 +144,74 @@ function is_active($key) {
     flex:1;
     display:flex;
     flex-direction:column;
+    backdrop-filter:blur(20px);
   }
 
   .toolbar{
-    padding:18px 22px;
-    border-bottom:1px solid var(--border);
-    background:#fff;
+    padding:20px 26px;
+    background:rgba(255,255,255,0.5);
     font-weight:600;
-    box-shadow:0 2px 8px rgba(0,0,0,0.04);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
   }
 
   .viewer{
     flex:1;
-    overflow:hidden;
-    padding:16px;
-    background:var(--bg-main);
+    padding:18px;
   }
 
   iframe#viewerFrame{
     width:100%;
     height:100%;
     border:0;
-    border-radius:14px;
-    background:#fff;
-    box-shadow:0 8px 24px rgba(0,0,0,0.1);
+    border-radius:18px;
+    background:rgba(255,255,255,0.8);
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);
   }
 
   @media(max-width:860px){
     nav.sidebar{display:none}
     body{flex-direction:column;height:auto}
   }
+
+  .toolbar span{
+    font-size:13px;
+    color:#6b7280;
+    font-weight:400;
+  }
 </style>
 </head>
 
 <body>
-  <nav class="sidebar" aria-label="Main menu">
+  <nav class="sidebar">
     <div class="brand">
       <div class="logo">PD</div>
       <div>
-        <h2>Portal Keamanan Data</h2>
-        <p>Lab lokal — latihan web security</p>
+        <h2>Portal Keamanan</h2>
+        <p>Lab latihan web security</p>
       </div>
     </div>
 
     <div class="menu">
-      <a class="<?= is_active('home') ?>" href="?page=home" data-page="home">Home</a>
+      <a class="<?= is_active('home') ?>" href="?page=home" data-page="home">🏠 Home</a>
 
       <div class="section-title">Labs</div>
 
-      <a class="<?= is_active('sql') ?>" href="?page=sql" data-page="sql">SQL Injection</a>
+      <a class="<?= is_active('sql') ?>" href="?page=sql" data-page="sql">💾 SQL Injection</a>
       <div class="quick">
-        <a class="vuln" href="?page=sql_vul" data-page="sql_vul">Vuln</a>
+        <a class="vuln" href="?page=sql_vul" data-page="sql_vul">Vulnerable</a>
         <a class="safe" href="?page=sql_safe" data-page="sql_safe">Safe</a>
       </div>
 
-      <a class="<?= is_active('upload') ?>" href="?page=upload" data-page="upload">File Upload</a>
-      <a class="<?= is_active('xss') ?>" href="?page=xss" data-page="xss">XSS</a>
-      <a class="<?= is_active('access') ?>" href="?page=access" data-page="access">Broken Access Control</a>
+      <a class="<?= is_active('upload') ?>" href="?page=upload" data-page="upload">📁 File Upload</a>
+      <a class="<?= is_active('xss') ?>" href="?page=xss" data-page="xss">🧠 XSS</a>
+      <a class="<?= is_active('access') ?>" href="?page=access" data-page="access">🔐 Access Control</a>
 
       <div class="small">
-        ⚠️ Hanya jalankan di lingkungan lokal.  
-        Kode ini dibuat untuk latihan keamanan web.
+        ⚠️ Jalankan di lokal. Untuk pembelajaran keamanan web — bukan produksi.
       </div>
     </div>
   </nav>
@@ -217,6 +219,7 @@ function is_active($key) {
   <div class="main">
     <div class="toolbar">
       <strong id="pageTitle">Portal — Home</strong>
+      <span>UI versi Glass Neon 🌙</span>
     </div>
 
     <div class="viewer">
